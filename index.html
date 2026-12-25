@@ -1,239 +1,400 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SoftAlgoRythm | Ingeniería de Software</title>
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { green: '#1BEF7C', cyan: '#19ADBD', blue: '#1771F9' },
-            dark: '#020617',
-          },
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-        }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="SoftAlgoRythm — ingeniería de software, productos digitales y arquitectura cloud.">
+<title>SoftAlgoRythm — Software con intención.</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#080b12',
+        panel: '#101620',
+        lime: '#1BEF7C',
+        mint: '#19ADBD',
+        brandblue: '#1771F9',
+        brandcyan: '#19ADBD',
+        muted: '#8d99aa'
+      },
+      fontFamily: {
+        sans: ['Manrope', 'Inter', 'ui-sans-serif', 'system-ui']
+      },
+      boxShadow: {
+        glow: '0 0 80px rgba(27,239,124,.12)'
       }
     }
-  </script>
-  
-  <style>
-    .glass-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); }
-    /* Clase de seguridad por si falla JS */
-    .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.5s ease; }
-  </style>
+  }
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:Manrope,system-ui;background:#080b12;color:#f3f5f7;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.brand-gradient-text{background:linear-gradient(135deg,#1771F9 0%,#19ADBD 50%,#1BEF7C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-gradient-bg{background:linear-gradient(135deg,#1771F9 0%,#19ADBD 50%,#1BEF7C 100%)}
+.glass{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s ease,box-shadow .28s ease}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(27,239,124,.18),rgba(25,173,189,.11) 32%,rgba(23,113,249,.07) 55%,transparent 72%);transition:opacity .25s ease}
+.glass:hover{transform:translateY(-3px);border-color:rgba(25,173,189,.45);box-shadow:0 18px 48px rgba(0,0,0,.28),0 0 36px rgba(23,113,249,.14),0 0 18px rgba(27,239,124,.09)}
+.glass:hover::before{opacity:1}
+.service{transform-style:preserve-3d;will-change:transform}
+.service:hover{border-color:rgba(27,239,124,.45)}
+.mono{font-family:'DM Mono',monospace}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.grain{position:relative}
+.grain:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+a,button{transition:all .22s ease}
+.pill{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035)}
+#menu{display:none}#menu.open{display:flex}
+
+/* Efecto de iluminación global en TODA la página */
+#cursorAura{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:45;
+  opacity:1;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(600px circle at var(--cursor-x, 50vw) var(--cursor-y, 50vh), rgba(23,113,249,.22), transparent 50%),
+    radial-gradient(360px circle at var(--cursor-x, 50vw) var(--cursor-y, 50vh), rgba(25,173,189,.18), transparent 58%),
+    radial-gradient(160px circle at var(--cursor-x, 50vw) var(--cursor-y, 50vh), rgba(27,239,124,.15), transparent 68%);
+}
+
+/* Carrusel infinito automático (corregido con dos pistas continuas) */
+.marquee-wrap{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  display:flex;
+  user-select:none;
+  mask-image:linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image:linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.marquee-group{
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  min-width:100%;
+  gap:1.5rem;
+  padding-right:1.5rem;
+  animation:marqueeScroll 26s linear infinite;
+  will-change:transform;
+}
+.marquee-wrap:hover .marquee-group{
+  animation-play-state:paused;
+}
+@keyframes marqueeScroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-100%,0,0)}
+}
+.tech-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.65rem 1.25rem;
+  border-radius:9999px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.03);
+  color:#cbd5e1;
+  white-space:nowrap;
+  transition:border-color .25s ease, background .25s ease, color .25s ease, transform .25s ease;
+}
+.tech-badge:hover{
+  border-color:rgba(27,239,124,.45);
+  background:rgba(25,173,189,.1);
+  color:#ffffff;
+  transform:translateY(-2px);
+}
+button:hover,a[href]:hover{filter:brightness(1.06)}
+</style>
 </head>
+<body class="selection:bg-lime selection:text-ink">
+<div id="cursorAura" aria-hidden="true"></div>
 
-<body class="bg-dark text-white font-sans selection:bg-brand-green selection:text-black">
-  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-dark/70 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-gradient-to-tr from-brand-blue via-brand-cyan to-brand-green rounded-lg rotate-3 group-hover:rotate-12 transition-transform">
-            <img src="favicon.ico" alt="Logo" class="w-full h-full object-cover rounded-lg">
-        </div>
-        <h1 class="text-2xl font-black tracking-tighter">Soft<span class="text-brand-cyan">AlgoRythm</span></h1>
-      </div>
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-        <a href="#services" class="hover:text-brand-green transition">Servicios</a>
-        <a href="#process" class="hover:text-brand-cyan transition">Proceso</a>
-        <a href="#contact" class="px-5 py-2 rounded-full border border-brand-cyan/20 bg-brand-cyan/5 text-brand-cyan hover:bg-brand-cyan hover:text-white transition-all">Contacto</a>
-      </nav>
+<header class="fixed z-50 top-0 inset-x-0 border-b border-white/[.07] bg-ink/75 backdrop-blur-xl">
+ <div class="max-w-7xl mx-auto px-5 md:px-8 h-[76px] flex items-center justify-between">
+  <a href="#top" class="flex items-center gap-3" aria-label="SoftAlgoRythm, inicio">
+   <span class="w-9 h-9 rounded-xl brand-gradient-bg text-ink grid place-items-center font-extrabold text-lg rotate-[-4deg] shadow-[0_0_20px_rgba(25,173,189,.3)]">S<span class="text-xs">/</span></span>
+   <span class="font-extrabold tracking-[-.06em] text-lg">SoftAlgo<span class="brand-gradient-text">Rythm</span></span>
+  </a>
+  <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+   <a class="hover:text-mint" href="#servicios">Qué hacemos</a>
+   <a class="hover:text-mint" href="#metodo">Método</a>
+   <a class="hover:text-mint" href="#enfoque">Nuestro enfoque</a>
+   <a href="#contacto" class="brand-gradient-bg text-ink font-bold rounded-full px-5 py-2.5 hover:shadow-[0_0_24px_rgba(27,239,124,.35)]">Hablemos <span aria-hidden="true">↗</span></a>
+  </nav>
+  <button id="menuBtn" class="md:hidden pill rounded-full px-4 py-2 text-sm" aria-expanded="false" aria-controls="menu">Menú ☰</button>
+ </div>
+ <nav id="menu" class="md:hidden flex-col gap-4 px-6 pb-5 text-sm text-slate-300">
+  <a href="#servicios">Qué hacemos</a>
+  <a href="#metodo">Método</a>
+  <a href="#enfoque">Nuestro enfoque</a>
+  <a href="#contacto" class="text-lime">Hablemos ↗</a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="relative overflow-hidden pt-36 md:pt-44 pb-24 md:pb-32">
+ <div class="absolute -top-32 right-[-8%] w-[540px] h-[540px] rounded-full bg-brandblue/15 blur-[130px] pointer-events-none"></div>
+ <div class="absolute top-72 left-[-10%] w-96 h-96 rounded-full bg-mint/15 blur-[120px] pointer-events-none"></div>
+ <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-[1.05fr_.95fr] gap-14 items-center relative">
+  <div class="reveal">
+   <div class="inline-flex items-center gap-2 pill rounded-full px-3.5 py-2 text-xs text-slate-300 mb-8">
+    <span class="w-1.5 h-1.5 bg-lime rounded-full shadow-[0_0_12px_#1BEF7C]"></span>
+    <span class="mono tracking-wide">ENGINEERING · PRODUCT · CLOUD</span>
+   </div>
+   <h1 class="text-[clamp(3.4rem,8vw,6.8rem)] leading-[.94] font-extrabold tracking-[-.075em] max-w-3xl">Software con<br><span class="brand-gradient-text">intención.</span><br><span class="text-slate-500">Impacto real.</span></h1>
+   <p class="mt-8 text-lg md:text-xl leading-relaxed text-slate-400 max-w-xl">Convertimos desafíos complejos en productos digitales claros, robustos y preparados para crecer. Ingeniería bien pensada, de principio a producción.</p>
+   <div class="mt-9 flex flex-wrap gap-3">
+    <a href="#contacto" class="rounded-full brand-gradient-bg text-ink px-6 py-3.5 font-bold hover:shadow-[0_0_28px_rgba(27,239,124,.35)]">Cuéntanos tu idea <span class="ml-2">↗</span></a>
+    <a href="#servicios" class="rounded-full pill px-6 py-3.5 font-semibold hover:border-mint/50">Explorar servicios <span class="ml-2 text-lime">↓</span></a>
+   </div>
+   <div class="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-xs mono text-slate-500">
+    <span>01 / PENSAMIENTO ESTRATÉGICO</span>
+    <span>02 / INGENIERÍA DE CALIDAD</span>
+   </div>
+  </div>
+
+  <!-- Componente de código (intacto) -->
+  <div class="reveal relative">
+   <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-lime/10 via-transparent to-brandblue/10 blur-2xl"></div>
+   <div class="glass grain rounded-[1.7rem] p-4 md:p-5 relative shadow-glow">
+    <div class="flex items-center justify-between border-b border-white/10 px-2 pb-4"><div class="flex gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-[#ff6d6d]"></i><i class="w-2.5 h-2.5 rounded-full bg-[#f5c45d]"></i><i class="w-2.5 h-2.5 rounded-full bg-lime"></i></div><span class="mono text-[11px] text-slate-500">softalgo / blueprint.ts</span><span class="text-slate-500 text-xs">•••</span></div>
+    <div class="mono text-[12px] md:text-sm leading-[2] py-5 overflow-hidden">
+     <div><span class="text-slate-600">01</span> <span class="text-violet-300">type</span> <span class="text-lime">Product</span> = {'{'}</div>
+     <div class="pl-8"><span class="text-slate-400">purpose</span>: <span class="text-amber-200">'solve a real problem'</span>;</div>
+     <div class="pl-8"><span class="text-slate-400">experience</span>: <span class="text-amber-200">'make it intuitive'</span>;</div>
+     <div class="pl-8"><span class="text-slate-400">architecture</span>: <span class="text-amber-200">'built to evolve'</span>;</div><div>{'}'}</div>
+     <div class="mt-4"><span class="text-slate-600">07</span> <span class="text-violet-300">const</span> <span class="text-brandblue">build</span> = <span class="text-lime">async</span> (idea: Product) =&gt; {'{'}</div>
+     <div class="pl-8 text-slate-400">clarify(idea);</div><div class="pl-8 text-slate-400">design(idea);</div><div class="pl-8 text-slate-400">engineer(idea);</div><div class="pl-8 text-slate-400">ship(idea);</div><div>{'}'}</div>
     </div>
-  </header>
+    <div class="border-t border-white/10 pt-4 flex items-center justify-between text-xs"><span class="text-slate-500 mono">BUILD STATUS</span><span class="flex items-center gap-2 text-lime"><span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>Thoughtfully engineered</span></div>
+   </div>
+   <div class="hidden sm:flex absolute -left-8 bottom-8 glass rounded-xl px-4 py-3 items-center gap-3"><span class="text-lime text-xl">✳</span><div><div class="text-xs font-bold">Clean by design</div><div class="text-[10px] text-slate-500 mono">LESS COMPLEXITY</div></div></div>
+  </div>
+ </div>
+</section>
 
-  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-blue/20 rounded-full blur-[120px] -z-10"></div>
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center w-full">
-      <div class="hero-content">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-green/20 bg-brand-green/10 text-brand-green text-xs font-bold uppercase tracking-wider">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
-          </span>
-          Sistemas de alto rendimiento
-        </div>
-        <h2 class="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter mb-6">
-          Ideamos <br/> <span class="bg-gradient-to-r from-brand-green via-brand-cyan to-brand-blue text-transparent bg-clip-text">Software</span> <br/> Superior.
-        </h2>
-        <p class="text-slate-400 text-lg max-w-xl mb-8">En SoftAlgoRythm transformamos algoritmos complejos en experiencias de usuario intuitivas y arquitecturas en la nube ultra-escalables.</p>
-        <a href="#contact" class="inline-block px-8 py-4 rounded-xl bg-brand-blue text-white font-bold shadow-lg shadow-brand-blue/25 hover:scale-105 transition-transform">Hablemos ahora</a>
-      </div>
-      <div class="hero-image relative">
-            <div class="absolute -inset-1 bg-gradient-to-r from-brand-green to-brand-blue rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-            <div class="relative bg-slate-900/80 border border-white/10 backdrop-blur-2xl rounded-2xl p-6 shadow-2xl">
-            <div class="flex gap-2 mb-6 border-b border-white/5 pb-4">
-                <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-                <div class="w-3 h-3 rounded-full bg-brand-green/50"></div>
-            </div>
-            <code class="text-sm md:text-base font-mono leading-relaxed block">
-                <p class="text-brand-cyan italic">// SoftAlgoRythm Core</p>
-                <p class="text-white"><span class="text-brand-green">import</span> { Scalability } <span class="text-brand-green">from</span> <span class="text-brand-cyan">'our-dna'</span>;</p>
-                <br>
-                <p class="text-brand-blue">const <span class="text-white">Project</span> = (idea) => {</p>
-                <p class="pl-4 text-slate-300">return idea</p>
-                <p class="pl-8 text-slate-400">.optimize({ speed: <span class="text-brand-green">'max'</span> })</p>
-                <p class="pl-8 text-slate-400">.secure({ level: <span class="text-brand-cyan">'enterprise'</span> })</p>
-                <p class="pl-8 text-slate-400">.deploy(<span class="text-brand-blue">'AWS'</span>);</p>
-                <p class="text-brand-blue">};</p>
-            </code>
-            </div>
-      </div>
+<!-- Carrusel automático continuo con iconos -->
+<section class="border-y border-white/[.07] py-6 bg-white/[.015] overflow-hidden">
+ <div class="marquee-wrap">
+  <div class="marquee-group text-xs mono uppercase tracking-[.12em]">
+   <span class="tech-badge"><i data-lucide="atom" class="w-4 h-4 text-mint"></i>React</span>
+   <span class="tech-badge"><i data-lucide="triangle" class="w-4 h-4 text-white"></i>Next.js</span>
+   <span class="tech-badge"><i data-lucide="file-code-2" class="w-4 h-4 text-brandblue"></i>TypeScript</span>
+   <span class="tech-badge"><i data-lucide="server" class="w-4 h-4 text-lime"></i>Node.js</span>
+   <span class="tech-badge"><i data-lucide="cpu" class="w-4 h-4 text-brandblue"></i>.NET Core</span>
+   <span class="tech-badge"><i data-lucide="cloud" class="w-4 h-4 text-mint"></i>AWS Cloud</span>
+   <span class="tech-badge"><i data-lucide="container" class="w-4 h-4 text-brandblue"></i>Docker</span>
+   <span class="tech-badge"><i data-lucide="git-branch" class="w-4 h-4 text-lime"></i>CI / CD</span>
+   <span class="tech-badge"><i data-lucide="database" class="w-4 h-4 text-mint"></i>PostgreSQL</span>
+   <span class="tech-badge"><i data-lucide="shield-check" class="w-4 h-4 text-lime"></i>Clean Architecture</span>
+  </div>
+  <div class="marquee-group text-xs mono uppercase tracking-[.12em]" aria-hidden="true">
+   <span class="tech-badge"><i data-lucide="atom" class="w-4 h-4 text-mint"></i>React</span>
+   <span class="tech-badge"><i data-lucide="triangle" class="w-4 h-4 text-white"></i>Next.js</span>
+   <span class="tech-badge"><i data-lucide="file-code-2" class="w-4 h-4 text-brandblue"></i>TypeScript</span>
+   <span class="tech-badge"><i data-lucide="server" class="w-4 h-4 text-lime"></i>Node.js</span>
+   <span class="tech-badge"><i data-lucide="cpu" class="w-4 h-4 text-brandblue"></i>.NET Core</span>
+   <span class="tech-badge"><i data-lucide="cloud" class="w-4 h-4 text-mint"></i>AWS Cloud</span>
+   <span class="tech-badge"><i data-lucide="container" class="w-4 h-4 text-brandblue"></i>Docker</span>
+   <span class="tech-badge"><i data-lucide="git-branch" class="w-4 h-4 text-lime"></i>CI / CD</span>
+   <span class="tech-badge"><i data-lucide="database" class="w-4 h-4 text-mint"></i>PostgreSQL</span>
+   <span class="tech-badge"><i data-lucide="shield-check" class="w-4 h-4 text-lime"></i>Clean Architecture</span>
+  </div>
+ </div>
+</section>
+
+<section id="servicios" class="py-24 md:py-32">
+ <div class="max-w-7xl mx-auto px-5 md:px-8">
+  <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+   <div>
+    <p class="mono text-mint text-xs tracking-[.2em] mb-4">CAPABILITIES / 01</p>
+    <h2 class="text-4xl md:text-6xl font-extrabold tracking-[-.06em]">La tecnología,<br><span class="text-slate-500">bien aplicada.</span></h2>
+   </div>
+   <p class="text-slate-400 leading-relaxed max-w-sm">Un equipo técnico para convertir tus objetivos en soluciones digitales sostenibles.</p>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+   <article class="service reveal glass rounded-2xl p-6">
+    <div class="flex justify-between items-start mb-10"><span class="text-lime text-2xl">↗</span><span class="mono text-xs text-slate-600">01</span></div>
+    <h3 class="font-bold text-xl mb-3">Producto Web</h3>
+    <p class="text-sm text-slate-400 leading-relaxed">Experiencias digitales rápidas, accesibles y cuidadas hasta el último detalle.</p>
+    <div class="mt-6 flex flex-wrap gap-2"><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">React</span><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">Next.js</span></div>
+   </article>
+   <article class="service reveal glass rounded-2xl p-6">
+    <div class="flex justify-between items-start mb-10"><span class="text-mint text-2xl">⌘</span><span class="mono text-xs text-slate-600">02</span></div>
+    <h3 class="font-bold text-xl mb-3">Backend &amp; APIs</h3>
+    <p class="text-sm text-slate-400 leading-relaxed">Lógica de negocio sólida, integraciones confiables y seguridad desde la base.</p>
+    <div class="mt-6 flex flex-wrap gap-2"><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">Node.js</span><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">.NET</span></div>
+   </article>
+   <article class="service reveal glass rounded-2xl p-6">
+    <div class="flex justify-between items-start mb-10"><span class="text-brandblue text-2xl">⌁</span><span class="mono text-xs text-slate-600">03</span></div>
+    <h3 class="font-bold text-xl mb-3">Cloud &amp; DevOps</h3>
+    <p class="text-sm text-slate-400 leading-relaxed">Infraestructura automatizada, despliegues consistentes y operación eficiente.</p>
+    <div class="mt-6 flex flex-wrap gap-2"><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">AWS</span><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">CI/CD</span></div>
+   </article>
+   <article class="service reveal glass rounded-2xl p-6">
+    <div class="flex justify-between items-start mb-10"><span class="text-lime text-2xl">◎</span><span class="mono text-xs text-slate-600">04</span></div>
+    <h3 class="font-bold text-xl mb-3">Arquitectura</h3>
+    <p class="text-sm text-slate-400 leading-relaxed">Decisiones técnicas alineadas al negocio, pensadas para evolucionar sin fricción.</p>
+    <div class="mt-6 flex flex-wrap gap-2"><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">System design</span><span class="pill rounded-full px-2.5 py-1 text-[10px] text-slate-400">Scalability</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="metodo" class="py-24 md:py-28 bg-white/[.02] border-y border-white/[.06]">
+ <div class="max-w-7xl mx-auto px-5 md:px-8">
+  <div class="reveal mb-14">
+   <p class="mono text-mint text-xs tracking-[.2em] mb-4">HOW WE WORK / 02</p>
+   <h2 class="text-4xl md:text-6xl font-extrabold tracking-[-.06em]">Menos incertidumbre.<br><span class="text-slate-500">Más dirección.</span></h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-8">
+   <div class="reveal border-t border-brandblue/60 pt-5"><span class="mono text-brandblue text-xs">01 — DISCOVERY</span><h3 class="text-2xl font-bold mt-5 mb-3">Entender</h3><p class="text-slate-400 text-sm leading-relaxed">Aterrizamos el problema, los usuarios y las prioridades. Definimos qué significa hacerlo bien.</p></div>
+   <div class="reveal border-t border-mint/60 pt-5"><span class="mono text-mint text-xs">02 — DELIVERY</span><h3 class="text-2xl font-bold mt-5 mb-3">Construir</h3><p class="text-slate-400 text-sm leading-relaxed">Diseñamos y desarrollamos en ciclos claros, con comunicación abierta y decisiones compartidas.</p></div>
+   <div class="reveal border-t border-lime/60 pt-5"><span class="mono text-lime text-xs">03 — EVOLUTION</span><h3 class="text-2xl font-bold mt-5 mb-3">Evolucionar</h3><p class="text-slate-400 text-sm leading-relaxed">Lanzamos con criterio y dejamos una base preparada para aprender, mejorar y escalar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="enfoque" class="py-24 md:py-32">
+ <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-14 items-center">
+  <div class="reveal">
+   <p class="mono text-mint text-xs tracking-[.2em] mb-4">OUR PRINCIPLES / 03</p>
+   <h2 class="text-4xl md:text-6xl font-extrabold tracking-[-.06em]">El buen software<br>se nota en <span class="brand-gradient-text">silencio.</span></h2>
+   <p class="mt-7 text-slate-400 leading-relaxed max-w-lg">La mejor tecnología no añade ruido: elimina obstáculos. Priorizamos la claridad, la mantenibilidad y una experiencia que tenga sentido para las personas.</p>
+  </div>
+  <div class="grid sm:grid-cols-2 gap-3 reveal">
+   <div class="glass rounded-2xl p-6"><span class="mono text-lime text-xs">A / CLARIDAD</span><h3 class="font-bold mt-4 mb-2">Arquitectura limpia</h3><p class="text-sm text-slate-400 leading-relaxed">Código legible, componentes coherentes y decisiones documentadas.</p></div>
+   <div class="glass rounded-2xl p-6"><span class="mono text-mint text-xs">B / RESILIENCIA</span><h3 class="font-bold mt-4 mb-2">Escala con criterio</h3><p class="text-sm text-slate-400 leading-relaxed">Sistemas preparados para crecer sin complejidad prematura.</p></div>
+   <div class="glass rounded-2xl p-6"><span class="mono text-brandblue text-xs">C / CALIDAD</span><h3 class="font-bold mt-4 mb-2">Pensado para durar</h3><p class="text-sm text-slate-400 leading-relaxed">Seguridad, pruebas y rendimiento integrados en el proceso.</p></div>
+   <div class="glass rounded-2xl p-6"><span class="mono text-lime text-xs">D / COLABORACIÓN</span><h3 class="font-bold mt-4 mb-2">Sin cajas negras</h3><p class="text-sm text-slate-400 leading-relaxed">Visibilidad sobre el progreso y conversaciones honestas.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pb-24">
+ <div class="max-w-7xl mx-auto px-5 md:px-8">
+  <div class="reveal glass rounded-3xl p-7 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-7">
+   <div>
+    <p class="mono text-mint text-xs tracking-[.2em] mb-3">A GOOD START / FAQ</p>
+    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">¿Cómo empezamos?</h2>
+    <p class="text-slate-400 text-sm mt-2">Una conversación, sin compromiso, para entender el reto.</p>
+   </div>
+   <a href="#contacto" class="rounded-full pill px-5 py-3 font-semibold hover:border-lime/45">Conversemos ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="contacto" class="pb-24 md:pb-32 px-5 md:px-8">
+ <div class="max-w-7xl mx-auto">
+  <div class="reveal relative overflow-hidden rounded-[2rem] brand-gradient-bg text-ink p-8 md:p-16">
+   <div class="absolute right-[-80px] top-[-130px] w-96 h-96 rounded-full border border-ink/10"></div>
+   <div class="absolute right-[-25px] top-[-75px] w-64 h-64 rounded-full border border-ink/10"></div>
+   <div class="relative max-w-3xl">
+    <p class="mono text-xs tracking-[.2em] mb-6 font-medium">LET’S MAKE IT MATTER</p>
+    <h2 class="text-4xl md:text-7xl font-extrabold tracking-[-.07em] leading-[.98]">Tu próximo proyecto<br>merece <span class="text-white">pensamiento.</span></h2>
+    <p class="mt-6 text-ink/80 text-lg max-w-xl">Cuéntanos qué quieres resolver. Hablemos de posibilidades, prioridades y del camino más inteligente para construirlo.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+     <a href="mailto:contact@softalgorythm.com?subject=Hablemos%20de%20un%20proyecto" class="inline-flex items-center rounded-full bg-ink text-white px-7 py-4 font-bold transition-all duration-300 hover:bg-white hover:text-ink hover:shadow-[0_8px_30px_rgba(8,11,18,.22)]">Contáctenos <span class="ml-3" aria-hidden="true">↗</span></a>
     </div>
-  </section>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
 
-  <section id="services" class="py-10 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
-        <div class="max-w-2xl">
-          <h3 class="text-brand-green font-bold tracking-widest uppercase text-sm mb-4">Lo que hacemos</h3>
-          <p class="text-4xl md:text-5xl font-black">Soluciones sin límites.</p>
-        </div>
-        <p class="text-slate-400 max-w-xs italic border-l border-brand-cyan pl-4">
-          Diseñamos tecnología que no solo funciona, sino que impulsa el crecimiento real.
-        </p>
-      </div>
+<footer class="border-t border-white/[.07] py-8">
+ <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row justify-between items-center gap-5">
+  <a href="#top" class="font-extrabold tracking-[-.06em]">SoftAlgo<span class="brand-gradient-text">Rythm</span></a>
+  <p class="text-xs text-slate-500">© 2026 SoftAlgoRythm. Ingeniería con intención.</p>
+  <a href="mailto:contact@softalgorythm.com" class="text-xs text-slate-400 hover:text-lime">Contacto ↗</a>
+ </div>
+</footer>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="service-card animate-on-scroll p-8 rounded-3xl glass-card group">
-          <div class="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">💻</div>
-          <h4 class="text-xl font-bold mb-3">Web Apps</h4>
-          <p class="text-slate-400 text-sm">Interfaces modernas con React y Next.js.</p>
-        </div>
-        <div class="service-card animate-on-scroll p-8 rounded-3xl glass-card group">
-          <div class="w-12 h-12 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">☁️</div>
-          <h4 class="text-xl font-bold mb-3">Cloud Architect</h4>
-          <p class="text-slate-400 text-sm">Infraestructura AWS robusta y escalable.</p>
-        </div>
-        <div class="service-card animate-on-scroll p-8 rounded-3xl glass-card group">
-          <div class="w-12 h-12 rounded-xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">🔌</div>
-          <h4 class="text-xl font-bold mb-3">APIs & Backend</h4>
-          <p class="text-slate-400 text-sm">Sistemas seguros en Node.js y .NET.</p>
-        </div>
-        <div class="service-card animate-on-scroll p-8 rounded-3xl glass-card group">
-          <div class="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">🚀</div>
-          <h4 class="text-xl font-bold mb-3">DevOps</h4>
-          <p class="text-slate-400 text-sm">Automatización total de despliegues.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<script>
+// Inicializar iconos Lucide
+if (window.lucide) {
+  lucide.createIcons();
+}
 
-  <section id="process" class="py-10 bg-white/[0.01]">
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
-      <div class="animate-on-scroll">
-        <h4 class="text-brand-green font-black text-5xl mb-4 opacity-20">01</h4>
-        <h5 class="text-xl font-bold mb-2">Análisis</h5>
-        <p class="text-slate-400 text-sm">Entendemos tu modelo de negocio a fondo.</p>
-      </div>
-      <div class="animate-on-scroll">
-        <h4 class="text-brand-cyan font-black text-5xl mb-4 opacity-20">02</h4>
-        <h5 class="text-xl font-bold mb-2">Desarrollo</h5>
-        <p class="text-slate-400 text-sm">Código limpio y sprints de entrega constante.</p>
-      </div>
-      <div class="animate-on-scroll">
-        <h4 class="text-brand-blue font-black text-5xl mb-4 opacity-20">03</h4>
-        <h5 class="text-xl font-bold mb-2">Despliegue</h5>
-        <p class="text-slate-400 text-sm">Lanzamiento optimizado para el mercado real.</p>
-      </div>
-    </div>
-  </section>
+const menuBtn = document.getElementById('menuBtn');
+const menu = document.getElementById('menu');
+menuBtn.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? 'Cerrar ×' : 'Menú ☰';
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.textContent = 'Menú ☰';
+}));
 
-  <section id="approach" class="py-10">
-    <div class="animate-on-scroll max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-3 gap-12">
-        <div class="lg:col-span-1">
-          <h3 class="text-4xl font-black mb-6">Nuestro enfoque <span class="text-brand-blue">Estratégico</span></h3>
-          <p class="text-slate-400 leading-relaxed">
-            No solo escribimos código; diseñamos el futuro de tu negocio con procesos validados.
-          </p>
-        </div>
-        <div class="lg:col-span-2 grid sm:grid-cols-2 gap-8">
-          <div class="space-y-4">
-            <div class="text-5xl font-black text-white/10 italic"></div>
-            <h4 class="text-xl font-bold text-brand-green">Arquitectura Limpia</h4>
-            <p class="text-slate-400 text-sm leading-relaxed">Código modular y fácil de mantener que permite que tu aplicación crezca sin deudas técnicas.</p>
-          </div>
-          <div class="space-y-4">
-            <div class="text-5xl font-black text-white/10 italic"></div>
-            <h4 class="text-xl font-bold text-brand-cyan">Escalabilidad Real</h4>
-            <p class="text-slate-400 text-sm leading-relaxed">Sistemas preparados para pasar de 10 a 10 millones de usuarios sin despeinarse.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) {
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  <section id="contact" class="py-32 px-6">
-    <div class="max-w-5xl mx-auto relative group">
-      <div class="absolute -inset-1 bg-gradient-to-r from-brand-green via-brand-cyan to-brand-blue rounded-[3rem] blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
-      <div class="relative bg-dark border border-white/10 rounded-[3rem] p-12 md:p-20 text-center overflow-hidden">
-        <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-green/20 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-blue/20 rounded-full blur-3xl"></div>
+// Efecto de iluminación global en TODA la página (sin bloqueos)
+let targetX = window.innerWidth / 2;
+let targetY = window.innerHeight / 2;
+let currentX = targetX;
+let currentY = targetY;
 
-        <h3 class="text-4xl md:text-6xl font-black mb-8 leading-tight">
-          ¿Preparado para el <br/>
-          <span class="text-brand-green">siguiente nivel?</span>
-        </h3>
-        <p class="text-slate-400 text-lg mb-12 max-w-xl mx-auto">
-          Déjanos los retos técnicos a nosotros. Tú concéntrate en hacer crecer tu negocio.
-        </p>
-        <div class="flex flex-col md:flex-row justify-center gap-6">
-          <a href="mailto:contact@softalgorythm.com" class="px-10 py-5 rounded-2xl bg-white text-dark font-black hover:bg-brand-green transition-colors flex items-center justify-center gap-2">
-            contact@softalgorythm.com
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+window.addEventListener('mousemove', e => {
+  targetX = e.clientX;
+  targetY = e.clientY;
+}, { passive: true });
 
-  <footer class="py-12 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-      <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded rotate-3">
-            <img src="favicon.ico" alt="Logo" class="w-full h-full object-cover rounded-lg">
-        </div>
-        <span class="text-xl font-bold tracking-tighter">SoftAlgoRythm</span>
-      </div>
-      <p class="text-slate-500 text-sm">
-        &copy; 2026 Todos los derechos reservados.
-      </p>
-      <div class="flex gap-6 text-slate-400 text-sm">
-        
-      </div>
-    </div>
-  </footer>
+const animateCursor = () => {
+  currentX += (targetX - currentX) * 0.15;
+  currentY += (targetY - currentY) * 0.15;
+  document.documentElement.style.setProperty('--cursor-x', `${currentX}px`);
+  document.documentElement.style.setProperty('--cursor-y', `${currentY}px`);
+  requestAnimationFrame(animateCursor);
+};
+requestAnimationFrame(animateCursor);
 
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
+// Spotlight + inclinación 3D en tarjetas
+document.querySelectorAll('.service').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    card.style.setProperty('--mx', `${x}px`);
+    card.style.setProperty('--my', `${y}px`);
+    const rx = ((y / r.height) - 0.5) * -4.5;
+    const ry = ((x / r.width) - 0.5) * 4.5;
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '50%');
+  });
+});
 
-    // Esperamos a que todo cargue
-    window.onload = () => {
-      // Animación Hero
-      gsap.from(".hero-content", { opacity: 0, x: -50, duration: 1 });
-      gsap.from(".hero-image", { opacity: 0, x: 50, duration: 1, delay: 0.2 });
-
-      // Animación de los elementos con la clase .animate-on-scroll
-      gsap.utils.toArray(".animate-on-scroll").forEach(item => {
-        gsap.to(item, {
-          scrollTrigger: {
-            trigger: item,
-            start: "top 90%", // Empieza cuando el item está casi en pantalla
-            toggleActions: "play none none none"
-          },
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out"
-        });
-      });
-    };
-  </script>
+document.querySelectorAll('.glass').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+</script>
 </body>
 </html>
